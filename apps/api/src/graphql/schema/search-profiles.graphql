@@ -1,0 +1,172 @@
+enum DealbreakerKind {
+  concern
+  feature
+  rule
+  custom
+}
+
+enum AreaKind {
+  province
+  municipality
+  city
+  town
+  suburb
+  map_area
+}
+
+type Dealbreaker {
+  code: String!
+  label: String!
+  kind: DealbreakerKind!
+}
+
+input DealbreakerInput {
+  code: String!
+  label: String!
+  kind: DealbreakerKind!
+}
+
+"""
+A South African search area: an administrative place or a radius around a map point.
+"""
+type SearchArea {
+  kind: AreaKind!
+  label: String!
+  provinceCode: String
+  municipality: String
+  city: String
+  suburb: String
+  latitude: Float
+  longitude: Float
+  radiusKm: Float
+}
+
+input SearchAreaInput {
+  kind: AreaKind!
+  label: String!
+  provinceCode: String
+  municipality: String
+  city: String
+  suburb: String
+  latitude: Float
+  longitude: Float
+  radiusKm: Float
+}
+
+"""
+A persisted tenant search profile. Mandatory criteria and preferences are stored separately.
+"""
+type SearchProfile {
+  id: ID!
+  name: String!
+  description: String
+  areas: [SearchArea!]!
+  budgetMaxZar: Int!
+  bedroomsMin: Int!
+  bedroomsMax: Int
+  bathroomsMin: Float!
+  bathroomsMax: Float
+  propertyTypes: [String!]!
+  moveInDate: String
+  requiredAmenities: [String!]!
+  preferredAmenities: [String!]!
+  dealbreakers: [Dealbreaker!]!
+  createdAt: String!
+  updatedAt: String!
+}
+
+input SearchProfileInput {
+  name: String!
+  description: String
+  areas: [SearchAreaInput!]!
+  budgetMaxZar: Int!
+  bedroomsMin: Int!
+  bedroomsMax: Int
+  bathroomsMin: Float!
+  bathroomsMax: Float
+  propertyTypes: [String!]!
+  moveInDate: String
+  requiredAmenities: [String!]!
+  preferredAmenities: [String!]!
+  dealbreakers: [DealbreakerInput!]!
+}
+
+"""
+A clarifying question surfaced on the AI confirmation screen.
+"""
+type ProfileQuestion {
+  field: String!
+  question: String!
+}
+
+"""
+A validated but unsaved profile draft produced from a natural-language brief.
+"""
+type ProfileDraft {
+  name: String
+  summary: String!
+  areas: [SearchArea!]!
+  budgetMaxZar: Int
+  bedroomsMin: Int
+  bedroomsMax: Int
+  bathroomsMin: Float
+  bathroomsMax: Float
+  propertyTypes: [String!]!
+  moveInDate: String
+  requiredAmenities: [String!]!
+  preferredAmenities: [String!]!
+  dealbreakers: [Dealbreaker!]!
+  assumptions: [String!]!
+  questions: [ProfileQuestion!]!
+  missingRequiredFields: [String!]!
+}
+
+type ParseMeta {
+  model: String!
+  durationMs: Float!
+  parsedAt: String!
+}
+
+type ParseDescriptionResult {
+  draft: ProfileDraft!
+  meta: ParseMeta!
+}
+
+type DeleteProfileResult {
+  ok: Boolean!
+  id: ID!
+}
+
+extend type Query {
+  """
+  All search profiles belonging to the current user.
+  """
+  searchProfiles: [SearchProfile!]!
+
+  """
+  One search profile belonging to the current user.
+  """
+  searchProfile(id: ID!): SearchProfile
+}
+
+extend type Mutation {
+  """
+  Turn a natural-language rental brief into a validated draft (not persisted).
+  """
+  parseSearchDescription(description: String!): ParseDescriptionResult!
+
+  """
+  Create a search profile from a confirmed, validated input.
+  """
+  createSearchProfile(input: SearchProfileInput!): SearchProfile!
+
+  """
+  Replace the criteria of an existing search profile.
+  """
+  updateSearchProfile(id: ID!, input: SearchProfileInput!): SearchProfile!
+
+  """
+  Delete a search profile and its areas.
+  """
+  deleteSearchProfile(id: ID!): DeleteProfileResult!
+}

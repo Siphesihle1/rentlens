@@ -1,0 +1,15 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+allowBuilds:
+  "@parcel/watcher": true
+  "@swc/core": true
+  "@tailwindcss/oxide": true
+  esbuild: true
+  ffmpeg-static: true
+  msgpackr-extract: true
+  playwright: true
+  playwright-core: true
+  sharp: true
+  unrs-resolver: true

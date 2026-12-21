@@ -1,0 +1,14 @@
+"""
+Health and readiness information for the API, database and AI provider.
+"""
+type Health {
+  status: String!
+  database: String!
+  llm: String!
+  version: String!
+  time: String!
+}
+
+extend type Query {
+  health: Health!
+}

@@ -1,0 +1,11 @@
+"""
+Root operation types. Each service owns its own .graphql file and extends
+Query and/or Mutation with the fields it provides.
+"""
+type Query {
+  _empty: String @deprecated(reason: "Placeholder root field — use the service query fields instead.")
+}
+
+type Mutation {
+  _empty: String @deprecated(reason: "Placeholder root field — use the service mutation fields instead.")
+}

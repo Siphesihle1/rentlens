@@ -1,0 +1,187 @@
+"""
+Normalised location for a collected listing, resolved against the SA dataset.
+"""
+type ListingLocation {
+  provinceCode: String
+  province: String
+  municipality: String
+  city: String
+  suburb: String
+  streetAddress: String
+  latitude: Float
+  longitude: Float
+  resolution: String!
+  notes: [String!]!
+}
+
+type ListingImage {
+  url: String!
+  alt: String
+}
+
+type ListingAgent {
+  name: String!
+  agency: String
+  phone: String
+  email: String
+  whatsapp: String
+}
+
+"""
+Traces a normalised listing field back to the source platform.
+"""
+type FieldProvenance {
+  field: String!
+  sourceField: String!
+  sourceValue: String
+  sourceUrl: String!
+  note: String
+}
+
+"""
+A normalised listing collected from a listing source adapter.
+"""
+type Listing {
+  id: ID!
+  source: String!
+  sourceListingId: String!
+  sourceUrl: String!
+  title: String!
+  description: String!
+  propertyType: String!
+  priceZar: Int!
+  depositZar: Int
+  adminFeeZar: Int
+  otherRecurringFeesZar: Int
+  bedrooms: Int
+  bathrooms: Float
+  sizeSqm: Float
+  parkingSpaces: Int
+  furnishing: String
+  availableFrom: String
+  location: ListingLocation!
+  amenities: [String!]!
+  images: [ListingImage!]!
+  agent: ListingAgent!
+  videoUrl: String
+  advertisedAt: String
+  sourceUpdatedAt: String
+  provenance: [FieldProvenance!]!
+  isActive: Boolean!
+  firstSeenAt: String!
+  lastSeenAt: String!
+  lastCheckedAt: String!
+}
+
+type ListingPage {
+  listings: [Listing!]!
+  total: Int!
+  page: Int!
+  pageSize: Int!
+  totalPages: Int!
+  hasMore: Boolean!
+  sourcesIncluded: [String!]!
+  coverageNotes: [String!]!
+}
+
+type SourceCoverageInfo {
+  source: String!
+  displayName: String!
+  kind: String!
+  regions: [String!]!
+  totalListings: Int!
+  notes: [String!]!
+  gaps: [String!]!
+  fetchedAt: String!
+}
+
+"""
+One collector run against one listing source.
+"""
+type SourceSyncRun {
+  id: ID!
+  source: String!
+  trigger: String!
+  status: String!
+  startedAt: String!
+  finishedAt: String
+  durationMs: Int
+  pagesFetched: Int!
+  listingsFetched: Int!
+  listingsNew: Int!
+  listingsUpdated: Int!
+  listingsUnchanged: Int!
+  listingsRemoved: Int!
+  errorMessage: String
+  coverage: SourceCoverageInfo
+}
+
+type ListingSourceStatus {
+  source: String!
+  displayName: String!
+  kind: String!
+  activeListings: Int!
+  lastRun: SourceSyncRun
+  lastSuccessfulRun: SourceSyncRun
+  coverage: SourceCoverageInfo
+  gaps: [String!]!
+}
+
+type IngestionSummary {
+  status: String!
+  trigger: String!
+  startedAt: String!
+  finishedAt: String!
+  runs: [SourceSyncRun!]!
+  totalNew: Int!
+  totalUpdated: Int!
+  totalUnchanged: Int!
+  totalRemoved: Int!
+}
+
+input ListingsQueryInput {
+  """
+  When set, restrict results to the profile's areas and maximum budget.
+  """
+  profileId: ID
+  page: Int
+  pageSize: Int
+  provinceCode: String
+  city: String
+  suburb: String
+  minPriceZar: Int
+  maxPriceZar: Int
+  bedroomsMin: Int
+  propertyTypes: [String!]
+  query: String
+  includeInactive: Boolean
+}
+
+extend type Query {
+  """
+  Status, coverage and gaps for every configured listing source.
+  """
+  listingSources: [ListingSourceStatus!]!
+
+  """
+  Unified, paginated listing set collected from all sources.
+  """
+  listings(input: ListingsQueryInput): ListingPage!
+
+  """
+  A single collected listing by its RentLens id.
+  """
+  listing(id: ID!): Listing
+
+  """
+  Recent collector runs (most recent first).
+  """
+  sourceSyncRuns(source: String, limit: Int): [SourceSyncRun!]!
+}
+
+extend type Mutation {
+  """
+  Trigger the listing collector. Individual source failures do not abort the others.
+  """
+  refreshListings(sources: [String!], mode: String): IngestionSummary!
+}

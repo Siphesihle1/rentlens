@@ -1,0 +1,46 @@
+"""
+A RentLens tenant account.
+"""
+type User {
+  id: ID!
+  email: String!
+  name: String!
+  createdAt: String!
+}
+
+"""
+Session credentials returned by register and login.
+"""
+type AuthPayload {
+  user: User!
+  token: String!
+  expiresAt: String!
+}
+
+type LogoutResult {
+  ok: Boolean!
+}
+
+input RegisterInput {
+  name: String!
+  email: String!
+  password: String!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+extend type Query {
+  """
+  The currently authenticated user.
+  """
+  me: User!
+}
+
+extend type Mutation {
+  register(input: RegisterInput!): AuthPayload!
+  login(input: LoginInput!): AuthPayload!
+  logout: LogoutResult!
+}

@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-tok-cyan: #25f4ee;
+  --color-tok-pink: #fe2c55;
+  --animate-marquee: marquee 12s linear infinite;
+  --animate-disc: disc 6s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes disc {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background: #08080b;
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-tok-cyan);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .tok-shadow-text {
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+  }
+  .tok-logo-glitch {
+    text-shadow:
+      -2px -1px 0 var(--color-tok-cyan),
+      2px 1px 0 var(--color-tok-pink);
+  }
+}

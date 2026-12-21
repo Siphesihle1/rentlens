@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-brand: #0d3b66;
+  --color-brand-dark: #08294a;
+  --color-brand-mid: #1c5a8f;
+  --color-brand-light: #eaf2f9;
+  --color-brand-tint: #f3f7fb;
+  --color-accent: #ee6c35;
+  --color-accent-dark: #d65822;
+  --color-accent-light: #fff0e8;
+  --color-ink: #17222d;
+  --color-ink-soft: #3c4a57;
+  --color-muted: #66737f;
+  --color-line: #dfe5ea;
+  --color-bg: #f3f5f7;
+
+  --shadow-card: 0 1px 2px rgba(13, 59, 102, 0.05), 0 8px 24px -16px rgba(13, 59, 102, 0.25);
+  --shadow-lift: 0 2px 4px rgba(13, 59, 102, 0.06), 0 20px 40px -20px rgba(13, 59, 102, 0.35);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-mid);
+    outline-offset: 2px;
+  }
+
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2366737f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+  }
+}
+
+@layer utilities {
+  .bg-hero-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "rentlens",
+  "private": true,
+  "version": "0.1.0",
+  "description": "RentLens — AI-powered rental intelligence and coordination for South African tenants",
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm --filter @rentlens/shared build && pnpm --filter @rentlens/mock-data build && pnpm --filter @rentlens/listing-sources build && pnpm --filter @rentlens/db build && pnpm --filter @rentlens/api build && pnpm --filter @rentlens/mock-property-portal build && pnpm --filter @rentlens/mock-video build && pnpm --filter @rentlens/web build",
+    "dev": "pnpm --filter @rentlens/shared build && pnpm --filter @rentlens/mock-data build && pnpm --filter @rentlens/listing-sources build && pnpm --parallel --filter @rentlens/api --filter @rentlens/web --filter @rentlens/mock-property-portal --filter @rentlens/mock-video dev",
+    "dev:api": "pnpm --filter @rentlens/api dev",
+    "dev:web": "pnpm --filter @rentlens/web dev",
+    "dev:portal": "pnpm --filter @rentlens/mock-property-portal dev",
+    "dev:video": "pnpm --filter @rentlens/mock-video dev",
+    "media:build": "pnpm --filter @rentlens/mock-data build && pnpm --filter @rentlens/mock-video media:build",
+    "typegn": "pnpm --filter @rentlens/api typegn",
+    "typecheck": "pnpm --filter @rentlens/shared build && pnpm --filter @rentlens/mock-data build && pnpm --filter @rentlens/listing-sources build && pnpm -r typecheck",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm --filter @rentlens/shared build && pnpm --filter @rentlens/mock-data build && pnpm --filter @rentlens/listing-sources build && pnpm -r test",
+    "db:up": "docker compose up -d --build db",
+    "db:down": "docker compose down",
+    "db:generate": "pnpm --filter @rentlens/db generate",
+    "db:migrate": "pnpm --filter @rentlens/db migrate",
+    "db:seed": "pnpm --filter @rentlens/db seed",
+    "e2e": "pnpm --filter @rentlens/web e2e",
+    "flow:video": "pnpm --filter @rentlens/web flow:video",
+    "build:shared": "pnpm --filter @rentlens/shared build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "16.5.3",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}

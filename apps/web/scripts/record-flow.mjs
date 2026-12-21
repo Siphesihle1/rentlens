@@ -3,7 +3,7 @@
  *   login → type a rental brief → AI interpretation → review → save profile →
  *   search results (collected listings from both sources) → refresh collector
  *
- * Output: docs/recordings/phase-2-flow.mp4 (override with FLOW_VIDEO_OUT).
+ * Output: docs/recordings/flow.mp4 (override with FLOW_VIDEO_OUT).
  * Requires the web app (:3000), API (:4000) and both mock platforms (:4100/:4200)
  * to be running, and a working Fireworks API key for live AI parsing.
  *
@@ -25,7 +25,7 @@ const ffmpeg = requireFromVideoApp("ffmpeg-static");
 
 const baseUrl = process.env.E2E_BASE_URL ?? "http://localhost:3000";
 const apiUrl = process.env.API_URL ?? "http://localhost:4000/graphql";
-const outFile = process.env.FLOW_VIDEO_OUT || path.join(repoRoot, "docs", "recordings", "phase-2-flow.mp4");
+const outFile = process.env.FLOW_VIDEO_OUT || path.join(repoRoot, "docs", "recordings", "flow.mp4");
 
 const BRIEF =
   "I'm looking for a 2-bedroom apartment or townhouse within 10 km of Midrand, under R11 000 per month. I need a balcony or private garden, and I want to avoid maintenance complaints. A pool and fibre would be nice.";
